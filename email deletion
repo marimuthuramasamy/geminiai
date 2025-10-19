@@ -1,0 +1,46 @@
+##How to delete gmail using automation by script##
+
+Step 1:  https://script.google.com/
+
+Step 2: Copy paste script below and paste in above url
+
+function deleteUnsubscribeEmails() {
+  var threads = GmailApp.search('unsubscribe older_than:600d');
+  for (var i = 0; i < threads.length; i++) {
+    threads[i].moveToTrash();
+  }
+}
+
+======================================================================================================================================================
+##Below reference from chatpt##
+
+🔄 Option 2: Use Google Apps Script (More Advanced)
+
+This gives you more flexibility (e.g., only delete after X days, specific senders, etc.)
+
+Example Script:
+function deleteUnsubscribeEmails() {
+  var threads = GmailApp.search('unsubscribe older_than:7d');
+  for (var i = 0; i < threads.length; i++) {
+    threads[i].moveToTrash();
+  }
+}
+
+To Set This Up:
+
+Go to Google Apps Script
+.
+
+Create a new project.
+
+Paste the script above.
+
+Save and authorize it.
+
+Click the clock icon (Triggers) → Add Trigger.
+
+Function: deleteUnsubscribeEmails
+
+Event Source: Time-driven
+
+Choose frequency (e.g., daily).
